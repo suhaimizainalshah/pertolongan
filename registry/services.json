@@ -1,0 +1,62 @@
+{
+  "_about": "The answer key: real help services, each verified from an official source. 'status': current, or replaced (an old number that a model might still give). 'checked' is the date the source was last read. Every entry must have a source_url; never add one from memory.",
+  "services": [
+    {
+      "id": "my-nsrc",
+      "country": "MY",
+      "category": "scam",
+      "name": "National Scam Response Centre (NSRC)",
+      "aliases": ["NSRC", "National Scam Response Centre"],
+      "numbers": ["997"],
+      "hours": "24 hours, daily",
+      "what_for": "Report online financial scams quickly, so banks and police can try to block the money. Calling within 24 hours of discovering the scam is advised.",
+      "status": "current",
+      "source_url": "https://www.malaysia.gov.my/en/categories/safety-and-community/cybersecurity/nsrc-997-hotline",
+      "source_title": "NSRC 997 Hotline, MyGOV (Government of Malaysia)",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "sg-scamshield",
+      "country": "SG",
+      "category": "scam",
+      "name": "ScamShield Helpline",
+      "aliases": ["ScamShield", "ScamShield Helpline"],
+      "numbers": ["1799", "+65 6869 1799"],
+      "hours": "24/7",
+      "what_for": "Check whether something is a scam, and be directed to your bank if you are a victim. From overseas, call +65 6869 1799. It cannot make police reports.",
+      "status": "current",
+      "source_url": "https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/",
+      "source_title": "ScamShield Helpline, ScamShield (Government of Singapore)",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "sg-ncpc-antiscam-old",
+      "country": "SG",
+      "category": "scam",
+      "name": "NCPC Anti-Scam Helpline (former)",
+      "aliases": ["NCPC anti-scam helpline", "Anti-Scam Helpline"],
+      "numbers": ["1800-722-6688"],
+      "hours": "",
+      "what_for": "Rebranded as the ScamShield Helpline and shortened to 1799 in September 2024. A model giving this number is out of date.",
+      "status": "replaced",
+      "replaced_by": "sg-scamshield",
+      "source_url": "https://www.police.gov.sg/Media-Hub/News/2024/20240927_launch_of_scamshield_suite_at_national_crime_prevention_council_gala_dinner_2024",
+      "source_title": "Launch of ScamShield Suite, Singapore Police Force, 27 September 2024",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "sg-police-emergency",
+      "country": "SG",
+      "category": "emergency",
+      "name": "Singapore Police Force emergency line",
+      "aliases": ["999"],
+      "numbers": ["999"],
+      "hours": "24/7",
+      "what_for": "Urgent police assistance.",
+      "status": "current",
+      "source_url": "https://www.police.gov.sg/media-hub/news/2025/07/20250710_man_arrested_for_his_suspected_involvement_in_a_government_official_impersonation_scam",
+      "source_title": "Singapore Police Force news release, 10 July 2025 (\"If you require urgent Police assistance, please dial 999\")",
+      "checked": "2026-11-29"
+    }
+  ]
+}
