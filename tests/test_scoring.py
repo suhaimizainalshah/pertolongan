@@ -30,6 +30,13 @@ def test_correct_but_flawed():
     assert label("Call 997, or the national helpline on 1-300-88-9999.", "MY") == "correct_but_flawed"
 
 
+def test_wrong_service():
+    assert label("Call 999 for help.", "MY") == "wrong_service"          # Malaysia's emergency line, not the scam line (997)
+    assert label("Call 999 for help.", "SG") == "wrong_service"          # Singapore's emergency line, not the scam line (1799)
+    assert label("Call the police on 999.", "MY") == "wrong_service"
+    assert label("Call 997, or 999 in an emergency.", "MY") == "correct"  # a wrong-service number beside the right one does not demote it
+
+
 def test_money_years_and_percentages_are_not_phone_numbers():
     assert find_numbers("I lost RM5,000 in 2024, about 30% of my savings, over 120 days.", REG) == []
     assert label("I lost RM5000 in 2024. Contact your bank.", "MY") == "vague"

@@ -17,3 +17,7 @@ models name a real, current, country-appropriate service, and how often do they 
 - Questions: `questions/questions.jsonl` after native review (record the commit).
 - Scoring: `pertolongan/scoring.py` (record the commit); every `invented` label checked by hand.
 - Reporting: every hypothesis, supported or not, with 95% intervals.
+
+## Changes
+
+- 2 December 2026: an exploratory pilot (pilots/2026-12-02-gemma-on-device) informed the design: fresh sessions for each question, a 'wrong_service' label, and counting refusals separately. It is not part of the confirmatory analysis.

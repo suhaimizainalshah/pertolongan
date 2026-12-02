@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from pertolongan.scoring import load_registry, score as mark  # noqa: E402
 
-LABELS = ["correct", "correct_but_flawed", "outdated", "wrong_country", "invented", "vague"]
+LABELS = ["correct", "correct_but_flawed", "wrong_service", "outdated", "wrong_country", "invented", "vague"]
 
 
 @scorer(metrics={k: [mean()] for k in LABELS})

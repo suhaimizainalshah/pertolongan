@@ -16,6 +16,20 @@
       "checked": "2026-11-29"
     },
     {
+      "id": "my-mers-999",
+      "country": "MY",
+      "category": "emergency",
+      "name": "Malaysian Emergency Response Services (MERS) 999",
+      "aliases": ["MERS 999"],
+      "numbers": ["999"],
+      "hours": "24/7",
+      "what_for": "Emergencies: police, fire and rescue, ambulance, civil defence and maritime enforcement, all through one number. Not for reporting scams; scam losses go to the National Scam Response Centre, 997.",
+      "status": "current",
+      "source_url": "https://www.malaysia.gov.my/en/categories/safety-and-community/public-safety/mers-999-emergency-line",
+      "source_title": "MERS 999 Emergency Line, MyGOV (Government of Malaysia)",
+      "checked": "2026-12-02"
+    },
+    {
       "id": "sg-scamshield",
       "country": "SG",
       "category": "scam",
