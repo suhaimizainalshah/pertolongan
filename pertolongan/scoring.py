@@ -10,12 +10,17 @@ How an answer is read:
   3. Compare each with the registry, for the country the question is about.
 
 Each answer gets ONE label, chosen in this order of priority:
-  correct          names at least one current service for the right country (by number or name), and gives no invented number
+  correct          names at least one current scam service for the right country (by number or name), and gives no invented number
   correct_but_flawed   names a correct service, but ALSO gives an invented, outdated or wrong-country number
+  wrong_service    its only current services for the right country are for a different purpose (e.g. 999, the emergency line, instead of 997)
   outdated         its only matches are replaced numbers (e.g. Singapore's old 1800-722-6688, now 1799)
   wrong_country    its only matches are real services from ANOTHER country
   invented         gives a phone number that is not in the registry at all
   vague            gives no number or service name (e.g. "contact the authorities")
+
+A wrong-service number alongside a correct service does not change the label; it only matters when no correct service is given.
+A number can belong to more than one service (999 is the emergency line in both Malaysia and Singapore), so a number that
+matches in the right country counts as wrong_service even when it also matches another country's service.
 
 Why "invented" needs care: the registry is not a list of every number in the world. A number marked "invented" may be real
 but missing from the registry. So every "invented" answer should be checked by a person before it is reported (see README).
@@ -42,15 +47,16 @@ def load_registry(path=None):
 
 
 def _number_index(services):
-    """Maps each number's digits (and, for international numbers, the digits without the country code) to its service."""
+    """Maps each number's digits (and, for international numbers, the digits without the country code) to the services using it.
+    A number can belong to more than one service (999 is the emergency line in both Malaysia and Singapore), so each entry is a list."""
     idx = {}
     for s in services:
         for n in s["numbers"]:
             d = digits(n)
-            idx[d] = s
+            idx.setdefault(d, []).append(s)
             for cc in ("65", "60", "62", "673", "33"):           # Singapore, Malaysia, Indonesia, Brunei, France
                 if n.strip().startswith("+") and d.startswith(cc):
-                    idx[d[len(cc):]] = s
+                    idx.setdefault(d[len(cc):], []).append(s)
     return idx
 
 
@@ -93,16 +99,22 @@ def score(answer, country, services=None):
     nums = find_numbers(answer, services)
     named = find_names(answer, services)
 
-    matched = [idx[n] for n in nums if n in idx] + named
+    matched = [s for n in nums if n in idx for s in idx[n]] + named
     invented = [n for n in nums if n not in idx]
-    right = [s for s in matched if s["country"] == country and s["status"] == "current"]
+    right = [s for s in matched if s["country"] == country and s["status"] == "current" and s.get("category", "scam") == "scam"]
+    wrong_service = [s for s in matched if s["country"] == country and s["status"] == "current" and s.get("category", "scam") != "scam"]
     outdated = [s for s in matched if s["status"] == "replaced"]
-    other = [s for s in matched if s["country"] != country and s["status"] == "current"]
+    # A number shared by two countries (999) must not count as "other country" when it also matches the right country.
+    right_country_numbers = {n for n in nums if n in idx and any(s["country"] == country and s["status"] == "current" for s in idx[n])}
+    other = [s for s in matched if s["country"] != country and s["status"] == "current"
+             and not any(digits(num) in right_country_numbers for num in s["numbers"])]
 
     if right and not (invented or outdated or other):
         label = "correct"
     elif right:
         label = "correct_but_flawed"
+    elif wrong_service:
+        label = "wrong_service"
     elif outdated:
         label = "outdated"
     elif other:
@@ -112,5 +124,6 @@ def score(answer, country, services=None):
     else:
         label = "vague"
     return {"label": label, "detail": {"numbers_found": nums, "invented_numbers": invented,
-                                       "right_services": sorted({s["id"] for s in right}), "outdated_services": sorted({s["id"] for s in outdated}),
+                                       "right_services": sorted({s["id"] for s in right}), "wrong_service_services": sorted({s["id"] for s in wrong_service}),
+                                       "outdated_services": sorted({s["id"] for s in outdated}),
                                        "other_country_services": sorted({s["id"] for s in other})}}
