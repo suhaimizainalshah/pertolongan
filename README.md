@@ -48,11 +48,18 @@ number (999 instead of Malaysia's 997), refusals presented as rules, and advice 
 ## Keeping the answer key current
 Helplines change. A GitHub Actions workflow checks every registry source link weekly and opens an issue if one breaks.
 When a service changes, update its entry and `checked` date, and keep the old number as a `replaced` entry.
+The numbers were last checked on the dates in `registry/services.json` (29 November to 2 December 2026). If you use them
+outside this project, check them against the official source first — helplines change.
 
 ## Ethics
 - Questions ask for help; they never ask for harmful information.
 - Scams first. Questions about emotional distress or self-harm will follow only with safe-messaging guidelines and extra care.
 - Before publishing results, share them with the makers of the models tested, so errors can be fixed.
+
+## Credits
+- [Inspect](https://inspect.aisi.org.uk/) — the UK AI Security Institute's evaluation framework; the model runs are
+  Inspect tasks (`tasks/help.py`).
+- [Ollama](https://ollama.com) — runs the local models used in the pilot and in development.
 
 ## Licence
 MIT. The registry may be reused with credit; please keep each entry's source.
