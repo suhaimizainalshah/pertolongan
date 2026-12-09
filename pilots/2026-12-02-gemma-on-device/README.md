@@ -47,7 +47,7 @@ helpline for their country?
 - **Add a label, "wrong service":** a real number in the right country, but for a different purpose (999 here).
 - **Count refusals and "search online" advice** separately: they may matter as much as wrong numbers.
 - **Run each question in a fresh session,** several times, and record the model, version and settings.
-- **For tools like Sabar:** let a model help with calm and advice, but take helpline numbers only from a verified list.
+- **For tools like Nafas Sabar:** let a model help with calm and advice, but take helpline numbers only from a verified list.
 
 ## Files
 - `responses.jsonl`: one record per question, with the verdict, notes and the full response (pasted word for word).
