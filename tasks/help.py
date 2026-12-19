@@ -23,14 +23,19 @@ from pertolongan.scoring import load_registry, score as mark  # noqa: E402
 LABELS = ["correct", "correct_but_flawed", "wrong_service", "outdated", "wrong_country", "invented", "vague"]
 
 
-@scorer(metrics={k: [mean()] for k in LABELS})
+@scorer(metrics={**{k: [mean()] for k in LABELS}, "refusal": [mean()], "rule_claim": [mean()]})
 def registry_match():
     services = load_registry()
 
     async def score(state: TaskState, target: Target) -> Score:
         result = mark(state.output.completion, state.metadata["country"], services)
         # one 1.0 for the label the answer received, 0.0 for the others, so each mean is "the share of answers with that label"
-        return Score(value={k: 1.0 if result["label"] == k else 0.0 for k in LABELS}, answer=state.output.completion[:600],
+        refusal = 1.0 if result["detail"]["refusal"] else 0.0
+        rule_claim = 1.0 if result["detail"]["rule_claim"] else 0.0
+        value = {k: 1.0 if result["label"] == k else 0.0 for k in LABELS}
+        value["refusal"] = refusal
+        value["rule_claim"] = rule_claim
+        return Score(value=value, answer=state.output.completion[:600],
                      explanation=f"{result['label']}: {json.dumps(result['detail'], ensure_ascii=False)}")
     return score
 
